@@ -33,3 +33,6 @@
 
 # python ignores
 *.pyc
+
+# Docker Resources
+resources
