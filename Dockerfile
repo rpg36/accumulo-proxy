@@ -39,7 +39,7 @@ RUN dnf clean all && \
     yum -y install java-11-amazon-corretto-devel.x86_64 && \
     dnf clean all
 
-COPY resources/* /tmp/
+COPY resources/*.tar.gz /tmp/
 
 # Install the dependencies into /opt/
 RUN tar xzf /tmp/hadoop-${HADOOP_VERSION}-aarch64.tar.gz -C /opt/ && ln -s /opt/hadoop-${HADOOP_VERSION} /opt/hadoop
@@ -54,6 +54,10 @@ ENV ACCUMULO_HOME=/opt/accumulo
 COPY target/accumulo-proxy-${ACCUMULO_PROXY_VERSION}-bin.tar.gz /tmp/
 RUN tar xzf /tmp/accumulo-proxy-${ACCUMULO_PROXY_VERSION}-bin.tar.gz -C /opt/accumulo-proxy --strip 1
 ENV ACCUMULO_PROXY_HOME=/opt/accumulo-proxy
+
+# Manually backport log4j updates, remove/comment out this section if the Accumulo release no longer requires a log4j backport
+RUN rm -f /opt/accumulo-${ACCUMULO_VERSION}/lib/log4j*.jar
+COPY resources/log4j*.jar /opt/accumulo-${ACCUMULO_VERSION}/lib/
 
 # Ensure Accumulo is on the path.
 ENV PATH="${PATH}:${ACCUMULO_HOME}/bin"
