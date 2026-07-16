@@ -55,10 +55,6 @@ COPY target/accumulo-proxy-${ACCUMULO_PROXY_VERSION}-bin.tar.gz /tmp/
 RUN tar xzf /tmp/accumulo-proxy-${ACCUMULO_PROXY_VERSION}-bin.tar.gz -C /opt/accumulo-proxy --strip 1
 ENV ACCUMULO_PROXY_HOME=/opt/accumulo-proxy
 
-# Manually backport log4j updates, remove/comment out this section if the Accumulo release no longer requires a log4j backport
-RUN rm -f /opt/accumulo-${ACCUMULO_VERSION}/lib/log4j*.jar
-COPY resources/log4j*.jar /opt/accumulo-${ACCUMULO_VERSION}/lib/
-
 # Ensure Accumulo is on the path.
 ENV PATH="${PATH}:${ACCUMULO_HOME}/bin"
 
