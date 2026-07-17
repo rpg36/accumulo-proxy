@@ -17,6 +17,9 @@
 # under the License.
 #
 
+# Claude
+.claude
+
 # Maven ignores
 /target/
 
